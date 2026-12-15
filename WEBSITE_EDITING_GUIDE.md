@@ -610,34 +610,3 @@ git push origin main
 ~~~
 
 Pushing to `main` triggers deployment. Check the repository's GitHub Actions page after pushing. A successful deploy can still take a few minutes to appear; use a hard refresh or private browser window if an old cached version remains visible.
-
-## Troubleshooting
-
-### An image is missing
-
-1. Confirm the image exists in the expected `assets/img/...` folder.
-2. Check that the extension and capitalization exactly match the reference.
-3. Use `/assets/img/...` for `src` and `img` paths, except People-page `image` values, which use only the filename because the template adds `assets/img/`.
-
-### A member card is missing a link
-
-The current People template displays member links labeled `LinkedIn`, `Website`, or labels containing `Portfolio`. Rename the link label to one of those recognized forms.
-
-### A news item appears on one page but not the other
-
-The News archive and homepage feed use different files. Update `_pages/news.md` for the archive and add/update `_news/announcement_N.md` for the homepage.
-
-### A publication is missing or its title link is broken
-
-Check for balanced BibTeX braces and commas, a unique citation key, a year, and a valid `html` URL. Confirm any `preview` filename exists in `assets/img/publication_preview/`.
-
-### The live site still shows an old version
-
-1. Confirm the intended commit was pushed to `main`.
-2. Check whether the deployment GitHub Action completed successfully.
-3. Hard-refresh the browser or open a private window.
-4. If an asset was renamed, search the repository for its old filename and update every remaining reference.
-
-### GitHub Actions reports a formatting error
-
-Run `npx prettier . --write`, inspect the resulting changes, and commit the formatting changes. Do not manually fight Prettier unless the relevant file has a documented ignore rule.
